@@ -179,6 +179,22 @@
       background: radial-gradient(circle, rgba(255, 34, 85, 0.26), transparent 70%);
     }
 
+    .opening-scene {
+      margin: 0 auto 28px;
+      padding: 18px 20px;
+      max-width: 760px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 71, 111, 0.12), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255, 106, 138, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .opening-scene p {
+      color: rgba(255, 236, 240, 0.92);
+      line-height: 1.9;
+      font-size: 1rem;
+    }
+
     .eyebrow {
       letter-spacing: 0.28rem;
       text-transform: uppercase;
@@ -283,8 +299,9 @@
 
     .counter-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
+      margin-bottom: 20px;
     }
 
     .counter-unit {
@@ -308,6 +325,78 @@
       letter-spacing: 0.14rem;
       font-size: 0.72rem;
       color: #ffb7c6;
+    }
+
+    .heartbeat-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 18px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 73, 110, 0.12), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 111, 143, 0.16);
+    }
+
+    .heartbeat-icon {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #ff6f93, #b40d38);
+      transform: rotate(45deg);
+      border-radius: 8px;
+      box-shadow: 0 0 18px rgba(255, 84, 118, 0.35);
+      animation: heartbeat 1.15s infinite;
+      flex: 0 0 auto;
+    }
+
+    .heartbeat-icon::before,
+    .heartbeat-icon::after {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heartbeat-icon::before {
+      left: -17px;
+    }
+
+    .heartbeat-icon::after {
+      top: -17px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: rotate(45deg) scale(1);
+      }
+      14% {
+        transform: rotate(45deg) scale(1.14);
+      }
+      28% {
+        transform: rotate(45deg) scale(1);
+      }
+      42% {
+        transform: rotate(45deg) scale(1.18);
+      }
+      70% {
+        transform: rotate(45deg) scale(1);
+      }
+    }
+
+    .heartbeat-copy strong {
+      display: block;
+      color: #fff4f6;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .heartbeat-copy p {
+      color: rgba(255, 233, 238, 0.82);
+      line-height: 1.7;
+      font-size: 0.96rem;
     }
 
     .chip {
@@ -474,6 +563,22 @@
       font-size: 1.04rem;
     }
 
+    .memory-interlude {
+      padding: 18px 22px;
+      border-left: 2px solid rgba(255, 118, 150, 0.55);
+      color: rgba(255, 232, 237, 0.88);
+      font-style: italic;
+      line-height: 1.9;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .memory-interlude.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .memory-card {
       min-height: 420px;
       border-radius: 28px;
@@ -529,6 +634,93 @@
       padding: 28px;
       display: grid;
       gap: 16px;
+    }
+
+    .emotional-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .emotion-card,
+    .future-card,
+    .postscript-card,
+    .final-echo {
+      background: linear-gradient(180deg, rgba(22, 3, 7, 0.9), rgba(7, 0, 2, 0.78));
+      border: 1px solid rgba(255, 79, 116, 0.18);
+      border-radius: 28px;
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .emotion-card.visible,
+    .future-card.visible,
+    .postscript-card.visible,
+    .final-echo.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .emotion-card {
+      padding: 24px 22px;
+    }
+
+    .emotion-card h3 {
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .emotion-card p,
+    .future-card p,
+    .postscript-card p,
+    .final-echo p {
+      line-height: 1.85;
+      color: rgba(255, 240, 244, 0.88);
+    }
+
+    .future-card,
+    .postscript-card {
+      padding: 30px 26px;
+    }
+
+    .postscript-card {
+      text-align: center;
+    }
+
+    .postscript-card h2,
+    .future-card h2 {
+      margin-bottom: 16px;
+    }
+
+    .final-echo {
+      min-height: 44vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 34px 22px;
+      background:
+        radial-gradient(circle at top, rgba(255, 70, 105, 0.22), transparent 35%),
+        linear-gradient(180deg, rgba(13, 1, 4, 0.96), rgba(3, 0, 1, 0.94));
+    }
+
+    .final-echo h2 {
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: clamp(3rem, 9vw, 6rem);
+      color: #fff3f6;
+      margin-bottom: 10px;
+      line-height: 0.95;
+    }
+
+    .final-echo .small {
+      text-transform: uppercase;
+      letter-spacing: 0.22rem;
+      color: rgba(255, 192, 206, 0.8);
+      font-size: 0.72rem;
+      margin-bottom: 14px;
     }
 
     .parallax-love {
@@ -631,17 +823,6 @@
       font: inherit;
     }
 
-    .autoplay-notice {
-      padding: 16px;
-      color: rgba(255, 238, 242, 0.86);
-      line-height: 1.7;
-      display: none;
-    }
-
-    .autoplay-notice.show {
-      display: block;
-    }
-
     audio {
       width: 100%;
       filter: sepia(0.25) hue-rotate(315deg) saturate(1.15);
@@ -686,6 +867,35 @@
       color: #ffe5ec;
     }
 
+    .vow-link {
+      display: inline-flex;
+      margin-top: 8px;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(241, 210, 155, 0.4);
+      padding-bottom: 2px;
+    }
+
+    .vow-link:hover {
+      color: #fff3c8;
+      border-bottom-color: rgba(255, 243, 200, 0.7);
+    }
+
+    .vows {
+      display: grid;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .vow-line {
+      padding: 20px 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      line-height: 1.85;
+      color: rgba(255, 243, 246, 0.9);
+    }
+
     .signature .script {
       display: block;
       font-family: "Brush Script MT", "Segoe Script", cursive;
@@ -728,7 +938,8 @@
     @media (max-width: 900px) {
       .counter-grid,
       .timeline-item,
-      .promise-grid {
+      .promise-grid,
+      .emotional-grid {
         grid-template-columns: 1fr;
       }
 
@@ -765,9 +976,6 @@
 <body>
   <div class="floating-hearts" aria-hidden="true" id="hearts"></div>
   <div class="music-floating">
-    <div class="autoplay-notice" id="autoplayNotice">
-      O navegador pode bloquear música com som logo na entrada. Se isso acontecer, toque no botão abaixo para continuar ouvindo essa lembrança do jeito certo.
-    </div>
     <div class="music-pill">
       <strong>Duas Metades - Jorge & Mateus</strong>
       <audio id="bgMusic" controls loop preload="auto" autoplay>
@@ -781,20 +989,23 @@
   <header class="hero">
     <div class="container">
       <div class="hero-card">
-        <p class="eyebrow">Uma declaração de Marcos para Leticia</p>
-        <h1>Leticia,<br>meu amor.</h1>
-        <p class="subtitle">Quatro anos de nós. Quatro anos de cuidado, força, abrigo, sorrisos, lágrimas compartilhadas e um amor que mudou a minha vida.</p>
+        <div class="opening-scene">
+          <p>Antes de qualquer palavra, de qualquer foto e de qualquer promessa, existe uma verdade que eu quero deixar gravada aqui: amar você foi a coisa mais bonita que já viveu em mim.</p>
+        </div>
+        <p class="eyebrow">Uma simples declaração de AMOR</p>
+        <h1>LETÍCIA</h1>
+        <p class="subtitle">A história mais bonita da minha vida. O começo do nosso para sempre, guardado aqui como prova do amor que nasceu entre nós e vai atravessar o tempo.</p>
         <p class="intro">
-          Este site é só uma tentativa de transformar em luz tudo aquilo que eu sinto por você.
-          Cada cor, cada coração, cada detalhe daqui existe para te lembrar de uma verdade simples:
+          Este site existe para guardar o que nós somos, como tudo começou e tudo o que ainda vai permanecer.
+          Cada cor, cada coração, cada detalhe daqui existe para deixar registrada uma verdade que eu quero que você lembre para sempre:
           <span class="highlight">eu te amo mais do que qualquer palavra consegue explicar.</span>
         </p>
         <div class="counter-card">
-          <p class="counter-kicker">Desde 09/02/2022</p>
+          <p class="counter-kicker">Desde 09/02/2022 às 20:00</p>
           <h2 class="counter-title">Eu te amo há...</h2>
           <p class="counter-line">
-            Desde o dia <strong>09 de fevereiro de 2022</strong>, o meu coração aprendeu a contar o tempo de outro jeito:
-            em amor, em saudade, em abraço e em futuro ao seu lado.
+            Desde a noite de <strong>09 de fevereiro de 2022, às 20:00</strong>, o tempo passou a ter o seu nome.
+            E desde então, cada segundo parece provar que esse amor só aprende a crescer.
           </p>
           <div class="counter-grid" id="loveCounter">
             <div class="counter-unit">
@@ -813,6 +1024,17 @@
               <span class="counter-value" data-unit="hours">0</span>
               <span class="counter-label">Horas</span>
             </div>
+            <div class="counter-unit">
+              <span class="counter-value" data-unit="seconds">0</span>
+              <span class="counter-label">Segundos</span>
+            </div>
+          </div>
+          <div class="heartbeat-card">
+            <div class="heartbeat-icon" aria-hidden="true"></div>
+            <div class="heartbeat-copy">
+              <strong>Meu coração continua batendo por você</strong>
+              <p><span id="heartbeatCount">0</span> batidas de amor desde aquela noite em que escolheu me amar.</p>
+            </div>
           </div>
         </div>
         <div class="cta-row">
@@ -821,8 +1043,8 @@
         </div>
         <div class="meta">
           <span class="chip">Marcos + Leticia</span>
-          <span class="chip">4 anos de amor</span>
-          <span class="chip">Nosso futuro, nossa família</span>
+          <span class="chip">O começo do nosso para sempre</span>
+          <span class="chip">Uma prova do nosso amor</span>
         </div>
       </div>
     </div>
@@ -831,18 +1053,22 @@
   <main>
     <section id="carta">
       <div class="container">
-        <h2 class="section-title">Meu agradecimento por você</h2>
+        <h2 class="section-title">Uma lembrança para toda a vida</h2>
         <p class="section-lead">
-          Existem pessoas que passam pela vida da gente. E existem pessoas que se tornam a própria direção da nossa vida.
-          Você é a minha direção, o meu reencontro com a esperança e a mulher com quem eu sonho todos os meus dias.
+          Existem histórias que o tempo não apaga. Existem amores que não pertencem só a uma fase, mas à vida inteira.
+          Você é a minha direção, o meu reencontro com a esperança e a mulher que eu quero amar em todas as páginas da minha existência.
         </p>
         <article class="letter-card">
           <div class="letter-text">
-            <p>Meu amor, eu sou muito grato por ter você como minha namorada há quatro anos. Em cada fase, em cada momento feliz, em cada momento triste, em cada silêncio, em cada abraço, foi você quem esteve ali.</p>
-            <p>Nos meus piores momentos, quando tudo parecia escuro, <span class="highlight">foi você quem me deu direção para viver</span>. Você segurou a minha mão quando eu mais precisei e me lembrou que ainda existia amor, motivo, esperança e futuro.</p>
-            <p>Hoje eu olho para tudo o que somos e entendo que cada momento da minha vida se resume a você, ao nosso amor e à nossa linda família que ainda vamos formar. Eu agradeço por cada sorriso seu, por cada lágrima compartilhada, por cada instante em que você escolheu ficar.</p>
-            <p>Você é o motivo por trás de tantas coisas boas que existem em mim. Você trouxe cor para os meus dias, verdade para o meu coração e paz para a minha alma. E eu quero que você saiba, da forma mais sincera possível, que <span class="highlight">eu sempre vou te amar</span>. Sempre estarei aqui por você.</p>
-            <p>Se eu pudesse transformar o meu coração em um lugar físico, ele teria o seu nome em cada parede. Tudo em mim agradece por você existir. Tudo em mim reconhece que amar você foi a coisa mais bonita que a vida já me permitiu viver.</p>
+            <p>Meu amor, eu quis deixar este site como um lugar onde o nosso amor pudesse ficar guardado. Não só como lembrança do que vivemos, mas como prova do que somos e do que ainda vamos continuar sendo.</p>
+            <p>Quando tudo começou, talvez eu ainda não soubesse o tamanho da mudança que você traria para a minha vida. Mas hoje eu sei: <span class="highlight">foi você quem me deu direção para viver</span>. Foi você quem segurou a minha mão, iluminou os meus dias difíceis e fez o meu coração encontrar sentido de novo.</p>
+            <p>Eu olho para nós e entendo que essa história não pertence só ao passado nem apenas ao presente. Ela pertence ao tempo inteiro. Pertence a tudo o que construímos desde o começo e a tudo o que ainda vamos construir juntos, com amor, cuidado, presença e verdade.</p>
+            <p>Você é o motivo por trás de tantas coisas bonitas que existem em mim. Você trouxe cor para os meus dias, verdade para o meu coração e paz para a minha alma. E eu quero que você saiba, da forma mais sincera possível, que <span class="highlight">eu sempre vou te amar</span>. Sempre estarei aqui por você.</p>
+            <p>Se algum dia o tempo passar depressa demais, se a vida ficar corrida ou se os dias mudarem de forma, eu quero que você volte aqui e se lembre: esse amor é real, é profundo, tem história, tem raiz e tem futuro. E este site existe para guardar isso para nós dois.</p>
+            <p>
+              E diante de tudo o que eu sinto por você, existe algo que o meu coração repete em silêncio, mas que hoje eu quero deixar escrito:
+              <a class="vow-link" href="#minha-promessa">te prometo...</a>
+            </p>
           </div>
         </article>
       </div>
@@ -850,38 +1076,84 @@
 
     <section id="historia">
       <div class="container">
-        <h2 class="section-title">Nossa história em sentimentos</h2>
+        <h2 class="section-title">Como tudo começou e continua</h2>
         <p class="section-lead">
-          Mais do que datas, essa é uma história feita de presença. Você foi meu abrigo, meu sorriso, minha coragem e meu amor em todos os capítulos.
+          Esta não é só uma coleção de momentos. É a marca daquilo que nasceu entre nós, cresceu com o tempo e continua vivo, firme e bonito.
         </p>
         <div class="timeline">
           <article class="timeline-item">
             <div class="timeline-tag">Capítulo 1</div>
             <div>
               <h3>Quando tudo começou</h3>
-              <p>Talvez o mundo nem soubesse ainda, mas ali já nascia uma das histórias mais importantes da minha vida. Em você eu encontrei algo raro: paz, verdade e a sensação de estar exatamente onde eu deveria estar.</p>
+              <p>Talvez o mundo ainda não soubesse, mas ali nascia uma das histórias mais importantes da minha vida. Em você eu encontrei paz, verdade e a sensação de que o meu coração finalmente tinha encontrado o seu lugar.</p>
             </div>
           </article>
           <article class="timeline-item">
             <div class="timeline-tag">Capítulo 2</div>
             <div>
               <h3>Os dias difíceis</h3>
-              <p>Você esteve comigo quando eu precisei de direção. Quando a vida pesou, quando o peito apertou, quando eu não sabia mais como seguir, foi você quem acendeu luz dentro de mim. Isso eu nunca vou esquecer.</p>
+              <p>Você esteve comigo quando eu precisei de direção. Quando a vida pesou, quando o peito apertou, quando eu não sabia mais como seguir, foi você quem acendeu luz dentro de mim. Isso não pertence só a um momento. Isso pertence à minha vida inteira.</p>
             </div>
           </article>
           <article class="timeline-item">
             <div class="timeline-tag">Capítulo 3</div>
             <div>
               <h3>Os momentos felizes</h3>
-              <p>Seu sorriso mudou o meu jeito de enxergar o mundo. Cada risada nossa, cada foto, cada abraço, cada instante simples virou memória eterna, porque tudo com você se torna especial.</p>
+              <p>Seu sorriso mudou o meu jeito de enxergar o mundo. Cada risada nossa, cada foto, cada abraço, cada instante simples virou memória eterna, porque tudo com você ganha mais verdade e mais beleza.</p>
             </div>
           </article>
           <article class="timeline-item">
             <div class="timeline-tag">Capítulo 4</div>
             <div>
-              <h3>O futuro que eu escolho</h3>
-              <p>Eu olho para frente e vejo você. Vejo nossa família, nossa casa, nossos planos e esse amor crescendo ainda mais bonito. O meu coração já escolheu: eu quero viver tudo com você.</p>
+              <h3>O amor que permanece</h3>
+              <p>Eu olho para frente e continuo vendo você. Vejo uma história que não termina aqui, um amor que vai amadurecendo sem perder a beleza, e uma vida inteira em que o meu coração continua escolhendo o seu.</p>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="esquecer">
+      <div class="container">
+        <h2 class="section-title">Se Um Dia Você Esquecer...</h2>
+        <p class="section-lead">
+          Se algum dia a vida ficar barulhenta demais, se o tempo passar correndo ou se o coração cansar, eu quero que você encontre estas linhas e se lembre de tudo o que sempre foi verdade.
+        </p>
+        <div class="emotional-grid">
+          <article class="emotion-card">
+            <h3>Você foi meu abrigo</h3>
+            <p>Quando eu precisei de direção, foi em você que o meu coração encontrou descanso, cuidado e força para continuar.</p>
+          </article>
+          <article class="emotion-card">
+            <h3>Você me devolveu a luz</h3>
+            <p>Nos dias escuros, você não só ficou. Você acendeu vida dentro de mim e me lembrou que ainda existia amor.</p>
+          </article>
+          <article class="emotion-card">
+            <h3>Você é o amor da minha vida</h3>
+            <p>Entre tudo o que vivi, o sentimento mais verdadeiro, mais profundo e mais bonito sempre teve o seu nome.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nela">
+      <div class="container">
+        <h2 class="section-title">O Que Existe Em Você</h2>
+        <p class="section-lead">
+          Há coisas em você que não cabem em fotografia nenhuma, mas que moram em mim todos os dias.
+        </p>
+        <div class="emotional-grid">
+          <article class="emotion-card">
+            <h3>Seu sorriso</h3>
+            <p>Tem um jeito de acalmar o mundo e de fazer meu coração acreditar que a felicidade pode ser simples e verdadeira.</p>
+          </article>
+          <article class="emotion-card">
+            <h3>Seu cuidado</h3>
+            <p>Foi no seu jeito de ficar, de ouvir e de amar que eu entendi como é bonito ser amado de verdade.</p>
+          </article>
+          <article class="emotion-card">
+            <h3>Sua força</h3>
+            <p>Você carrega delicadeza e coragem no mesmo coração, e é impossível não admirar a mulher incrível que você é.</p>
           </article>
         </div>
       </div>
@@ -889,9 +1161,9 @@
 
     <section id="memorias">
       <div class="container">
-        <h2 class="section-title">Nossas memórias</h2>
+        <h2 class="section-title">As provas do nosso amor</h2>
         <p class="section-lead">
-          Quero que você vá descendo esta página como quem percorre um álbum vivo. Entre uma declaração e outra, estão os nossos instantes, para você sentir tudo de novo e lembrar o quanto é amada.
+          Quero que você desça esta página como quem atravessa a nossa própria história. Cada imagem, cada detalhe e cada capítulo existem para lembrar como tudo começou, o quanto foi verdadeiro e como isso continua vivo em nós.
         </p>
         <div class="memory-stream" id="memoryStream"></div>
       </div>
@@ -906,9 +1178,9 @@
 
     <section id="musica">
       <div class="container">
-        <h2 class="section-title">A nossa trilha sonora</h2>
+        <h2 class="section-title">A trilha da nossa história</h2>
         <p class="section-lead">
-          Esta música foi deixada aqui para abraçar cada linha, cada foto e cada lembrança. Ela precisa estar na pasta certa para tocar no site publicado.
+          Esta música foi deixada aqui para atravessar cada lembrança e acompanhar este registro do nosso amor, como se cada nota também soubesse da história que estamos vivendo.
         </p>
         <div class="music-card">
           <h3>Duas Metades - Jorge & Mateus</h3>
@@ -916,39 +1188,52 @@
             <source src="musica.mp3" type="audio/mpeg">
             Seu navegador não conseguiu tocar o áudio.
           </audio>
-          <p class="music-note">
-            A música agora está sendo lida diretamente do arquivo <strong>musica.mp3</strong> na raiz do projeto.
-            Se o navegador bloquear a reprodução automática com som, o botão flutuante no canto já deixa a música começar com um toque.
-          </p>
         </div>
       </div>
     </section>
 
-    <section id="promessas">
+    <section id="futuro">
+      <div class="container">
+        <div class="future-card">
+          <h2 class="section-title">Nosso Futuro Já Mora Em Mim</h2>
+          <p>Quando eu penso no amanhã, eu não penso em algo distante. Eu penso em você. Penso na nossa casa, no nosso cuidado, na nossa paz, na família bonita que vamos construir e no amor que vai amadurecer sem perder a ternura do começo.</p>
+          <p style="margin-top: 14px;">Penso numa vida em que, mesmo depois de muito tempo, eu ainda vou olhar para você com a mesma certeza de hoje: era você. Sempre foi você. E sempre será você.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="minha-promessa">
       <div class="container">
         <div class="promise-card">
-          <h2 class="section-title">O que eu prometo a você</h2>
+          <h2 class="section-title">Minha Promessa</h2>
           <p class="section-lead">
-            Amor também é decisão. É cuidado repetido todos os dias. É presença. É escolha. E eu escolho você.
+            Se um dia eu pudesse resumir tudo o que sinto em votos, seriam estes. Não como palavras bonitas apenas, mas como aquilo que eu quero viver ao seu lado por toda a minha vida.
           </p>
-          <div class="promise-grid">
-            <article class="promise">
-              <h3>Te amar sempre</h3>
-              <p>Em dias leves ou difíceis, no riso ou no choro, no caos ou na calmaria, o meu amor por você continuará firme, verdadeiro e inteiro.</p>
-            </article>
-            <article class="promise">
-              <h3>Estar ao seu lado</h3>
-              <p>Quero ser abrigo, apoio e companhia. Quero estar com você nos seus sonhos, nas suas lutas e nas vitórias que ainda vamos viver.</p>
-            </article>
-            <article class="promise">
-              <h3>Construir nossa família</h3>
-              <p>Eu acredito no nosso futuro. Acredito na casa, no cuidado, no amor e na linda família que vamos formar com Deus abençoando cada passo.</p>
-            </article>
+          <div class="vows">
+            <div class="vow-line">Prometo te amar nos dias leves e nos dias difíceis, quando tudo parecer simples e quando o mundo parecer pesado demais.</div>
+            <div class="vow-line">Prometo segurar a sua mão com a mesma certeza com que meu coração escolheu você, e nunca te deixar sentir que está sozinha.</div>
+            <div class="vow-line">Prometo cuidar de você, respeitar o seu coração, proteger os seus sonhos e fazer do meu amor um lugar seguro para a sua alma descansar.</div>
+            <div class="vow-line">Prometo lembrar, todos os dias, de como tudo começou, e honrar a beleza rara de tudo o que nasceu entre nós.</div>
+            <div class="vow-line">Prometo estar ao seu lado nas vitórias, nas lágrimas, nos medos, nos recomeços e em cada capítulo da vida que ainda nos espera.</div>
+            <div class="vow-line">Prometo construir com você uma história digna de ser lembrada para sempre, com verdade, lealdade, carinho e um amor que não desiste.</div>
+            <div class="vow-line">Prometo que, enquanto houver vida em mim, haverá amor por você em tudo o que eu for, em tudo o que eu fizer e em tudo o que eu sonhar.</div>
+            <div class="vow-line">E, diante de Deus, do tempo e de tudo o que existe dentro do meu coração, eu te prometo amar, escolher e cuidar de você até que a morte nos separe.</div>
           </div>
           <div class="signature">
             Com todo o meu amor,
             <span class="script">Marcos</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ultimo-bilhete">
+      <div class="container">
+        <div class="postscript-card">
+          <h2 class="section-title">Último Bilhete</h2>
+          <p>Se eu pudesse viver tudo de novo, eu ainda escolheria você.</p>
+          <p>Escolheria o seu sorriso, o seu abraço, o seu cuidado, a sua presença e até as lágrimas que só fizeram o nosso amor ficar mais verdadeiro.</p>
+          <p>Eu escolheria você em todas as vidas, em todos os começos, em todos os futuros. Porque amar você não foi acaso. Foi destino, foi presente e foi a resposta mais bonita que a vida já me deu.</p>
         </div>
       </div>
     </section>
@@ -958,14 +1243,20 @@
     <div class="container">
       <div class="footer-card">
         <p>
-          Leticia, este site é uma parte pequena do tamanho do amor que eu sinto por você.
-          Se algum dia você esquecer o quanto é amada, volte aqui e lembre: você é o amor da minha vida.
+          Meu amor, este site é o meu jeito de deixar o nosso amor registrado.
+          Para que, em qualquer tempo, você possa voltar aqui e lembrar como tudo começou, tudo o que já vivemos e tudo o que ainda vai permanecer entre nós.
         </p>
         <div class="author">
           Autor
           <span class="script">Marcos</span>
         </div>
-        <p class="credits">Assinatura em estilo manuscrito, como você pediu.</p>
+      </div>
+      <div class="final-echo">
+        <div>
+          <p class="small">Cena Final</p>
+          <h2>Leticia, eu te amo.</h2>
+          <p>Para sempre.</p>
+        </div>
       </div>
     </div>
   </footer>
@@ -978,93 +1269,149 @@
         text: "Tem lembranças que não precisam falar alto. Elas apenas existem, lindas, e dizem ao coração que encontrou o lugar certo.",
         reflection: "Foi assim que eu me senti com você. Como se, no meio do barulho da vida, eu tivesse finalmente encontrado paz. Olhar para nós dois é enxergar a prova de que o amor verdadeiro existe e tem o seu nome.",
         type: "image",
-        src: "17ad53d6-9700-4055-8543-6b7e5a445684.jpg"
+        src: "foto-01.jpg"
       },
       {
         chapter: "Capítulo 2",
-        title: "Seu sorriso virou meu lar",
-        text: "Seu sorriso tem um jeito inexplicável de colocar luz em tudo. Ele chega, toca o ambiente e transforma o simples em inesquecível.",
-        reflection: "Com você eu aprendi que amor também é descanso, colo e verdade. Você virou meu lar mesmo sem paredes, porque foi no seu carinho que eu encontrei abrigo.",
-        type: "image",
-        src: "20260207_195238.jpg"
-      },
-      {
-        chapter: "Capítulo 3",
-        title: "Memória em movimento",
-        text: "Tem momentos que uma foto não consegue conter. Eles precisam se mover, respirar e existir de novo diante dos olhos.",
-        reflection: "Ver nossa história ganhando movimento faz meu coração lembrar que tudo com você foi real, intenso e bonito. Eu viveria cada segundo ao seu lado mil vezes se pudesse.",
-        type: "video",
-        src: "copy_1F246692-9890-4934-BAF0-9F21B9446E95.mov"
-      },
-      {
-        chapter: "Capítulo 4",
         title: "Nós dois, do jeito mais lindo",
         text: "Existe uma delicadeza em nós que aparece até nos registros mais simples. É como se o amor escapasse sem pedir licença.",
         reflection: "Cada foto sua comigo guarda exatamente o que eu mais amo na vida: você. E isso faz qualquer instante nosso parecer digno de filme.",
         type: "image",
-        src: "4a34f1e0-5d11-4726-8cd7-018ce5e67e26.jpg"
+        src: "foto-03.jpg"
       },
       {
-        chapter: "Capítulo 5",
+        chapter: "Capítulo 3",
         title: "Amor que acolhe",
         text: "Nem toda grande lembrança nasce de um grande evento. Às vezes ela nasce de um olhar, de uma presença, de um silêncio compartilhado.",
         reflection: "Até nos instantes mais simples, tudo ganha mais beleza quando estou ao seu lado. Você consegue transformar rotina em memória e presença em eternidade.",
         type: "image",
-        src: "59bbc8b6-2493-4932-8541-7765a8f7f85b.jpg"
+        src: "foto-04.jpg"
       },
       {
-        chapter: "Capítulo 6",
+        chapter: "Capítulo 4",
         title: "Minha lembrança favorita",
         text: "Algumas memórias não passam com o tempo. Elas ficam mais fortes, mais queridas, mais presentes dentro da gente.",
         reflection: "Guardo cada instante nosso como quem guarda algo sagrado dentro do coração. Você é a parte mais bonita da minha história e a lembrança que eu quero levar para a vida inteira.",
         type: "image",
-        src: "817ce356-170f-498a-8cce-4306d7cb2b27.jpg"
+        src: "foto-05.jpg"
       },
       {
-        chapter: "Capítulo 7",
+        chapter: "Capítulo 5",
         title: "Você é o meu motivo",
         text: "O amor de verdade não aparece só nos dias bons. Ele fica. Ele segura. Ele permanece quando o mundo pesa.",
         reflection: "Nos meus dias difíceis, foi você quem me lembrou que a vida ainda podia ser cheia de amor. Foi você quem me deu direção para viver, e isso faz de você uma parte eterna do meu coração.",
         type: "image",
-        src: "aefa34a0-7f4a-44d8-a18c-1146cde3391a.jpg"
+        src: "foto-06.jpg"
       },
       {
-        chapter: "Capítulo 8",
+        chapter: "Capítulo 6",
         title: "A beleza do nosso nós",
         text: "Toda história ganha força quando é contada por dois corações que escolheram caminhar juntos.",
         reflection: "Todo capítulo com você tem mais cor, mais sentido e mais vontade de ficar para sempre. Em você eu encontrei o amor que eu quero continuar escolhendo todos os dias.",
         type: "image",
-        src: "d2e6eea8-e299-4287-b06f-07118d384bd7.jpg"
+        src: "foto-07.jpg"
       },
       {
-        chapter: "Capítulo 9",
+        chapter: "Capítulo 7",
         title: "Meu coração escolheu você",
         text: "No meio de tantas possibilidades, o destino mais bonito foi o que me levou até você.",
         reflection: "Entre tantos caminhos, foi no seu abraço que eu encontrei a direção da minha vida. E é para o seu lado que o meu coração continua apontando, hoje e sempre.",
         type: "image",
-        src: "e5896b8d-9100-48ba-b08a-ba345509f857.jpg"
+        src: "foto-08.jpg"
       },
       {
-        chapter: "Capítulo 10",
+        chapter: "Capítulo 8",
         title: "Para sempre nós",
         text: "Algumas imagens parecem sussurrar promessas. Promessas de permanência, de carinho e de futuro.",
         reflection: "Eu olho para esta memória e só consigo agradecer por ter você, por amar você e por viver tudo isso com você. Obrigado por estar em cada momento, feliz ou triste, e por transformar tudo em amor.",
         type: "image",
-        src: "ef5a3914-ba68-458d-96f3-f91103a0844b.jpg"
+        src: "foto-09.jpg"
       },
       {
-        chapter: "Capítulo Final",
+        chapter: "Capítulo 9",
         title: "Um quadro do nosso amor",
         text: "No fim, tudo se resume a esse sentimento imenso que continua crescendo dentro de mim.",
         reflection: "Até a distância entre um clique e outro parece pequena quando o sentimento é tão grande assim. Eu te amo mais do que a minha própria vida, Leticia, e tudo em mim agradece por poder dividir a existência com você.",
         type: "image",
-        src: "02D6BDA5-9396-4542-BC7F-3C146307DEAC.png"
+        src: "foto-10.png"
+      },
+      {
+        chapter: "Capítulo 10",
+        title: "A doçura do seu olhar",
+        text: "Há imagens que parecem guardar o exato instante em que a ternura toca a pele e permanece.",
+        reflection: "Você tem um jeito de deixar tudo mais leve. Até uma simples lembrança sua vira motivo para o meu coração agradecer pela sorte de te amar.",
+        type: "image",
+        src: "foto-11.jpg"
+      },
+      {
+        chapter: "Capítulo 11",
+        title: "Mais um pedaço de nós",
+        text: "Cada imagem é uma prova silenciosa do quanto a nossa história foi sendo escrita com presença e verdade.",
+        reflection: "Quando olho para você, eu vejo não só quem eu amo, mas também a paz que eu sempre procurei. Você é uma das partes mais bonitas de tudo o que vivi.",
+        type: "image",
+        src: "foto-12.jpg"
+      },
+      {
+        chapter: "Capítulo 12",
+        title: "Um amor que floresce",
+        text: "O amor mais bonito é aquele que continua crescendo mesmo nos detalhes mais delicados.",
+        reflection: "Você me mostrou que amar pode ser profundo e suave ao mesmo tempo. E isso faz cada instante ao seu lado parecer ainda mais precioso.",
+        type: "image",
+        src: "foto-13.jpg"
+      },
+      {
+        chapter: "Capítulo 13",
+        title: "Memória que abraça",
+        text: "Existem imagens que não só lembram, elas abraçam quem olha para elas.",
+        reflection: "Eu encontro abrigo em cada traço seu, em cada lembrança nossa, em cada pedaço da sua presença que ficou gravado em mim.",
+        type: "image",
+        src: "foto-14.jpg"
+      },
+      {
+        chapter: "Capítulo 14",
+        title: "A paz de te ter",
+        text: "Nem todo amor chega fazendo barulho. Às vezes ele chega como paz, e isso muda tudo.",
+        reflection: "Foi assim com você. Como se o mundo finalmente respirasse mais devagar e eu pudesse sentir, com toda certeza, que era ao seu lado que eu queria ficar.",
+        type: "image",
+        src: "foto-15.jpg"
+      },
+      {
+        chapter: "Capítulo 15",
+        title: "A lembrança que ilumina",
+        text: "Há imagens que parecem acender uma luz por dentro, como se o amor pudesse ser visto.",
+        reflection: "Você iluminou fases difíceis da minha vida e transformou ausência em direção. Por isso, cada memória sua carrega um pedaço da minha gratidão.",
+        type: "image",
+        src: "foto-16.jpg"
+      },
+      {
+        chapter: "Capítulo 16",
+        title: "Nós em silêncio",
+        text: "Mesmo sem dizer nada, algumas lembranças contam histórias inteiras.",
+        reflection: "Com você, até o silêncio tem significado. Porque o que existe entre nós nunca precisou de exagero, só de verdade.",
+        type: "image",
+        src: "foto-17.jpg"
+      },
+      {
+        chapter: "Capítulo 17",
+        title: "Um instante eterno",
+        text: "Tem momentos que passam rápido, mas ficam para sempre dentro da alma.",
+        reflection: "Essa é a força das nossas memórias. Elas continuam vivas, mesmo depois do tempo, porque foram feitas de sentimento verdadeiro.",
+        type: "image",
+        src: "foto-18.jpg"
       }
+    ];
+
+    const interludes = [
+      "Aqui, em algum lugar entre uma lembrança e outra, o meu coração já sabia que tinha encontrado casa.",
+      "Há amores que começam em silêncio e, mesmo assim, mudam toda a direção da vida.",
+      "Cada registro nosso parece sussurrar a mesma verdade: era você desde o começo.",
+      "Entre uma foto e outra, mora tudo aquilo que nenhuma câmera consegue capturar por inteiro.",
+      "Se existe eternidade, talvez ela comece assim: em dois corações que escolhem permanecer."
     ];
 
     const memoryStream = document.getElementById("memoryStream");
 
-    memories.forEach((memory) => {
+    memories.forEach((memory, index) => {
       const block = document.createElement("article");
       block.className = "story-block";
 
@@ -1084,10 +1431,14 @@
       if (memory.type === "video") {
         media = document.createElement("video");
         media.className = "memory-media";
-        media.src = memory.src;
         media.controls = true;
         media.playsInline = true;
         media.loop = true;
+        media.preload = "metadata";
+        const source = document.createElement("source");
+        source.src = memory.src;
+        source.type = "video/quicktime";
+        media.appendChild(source);
       } else {
         media = document.createElement("img");
         media.className = "memory-media";
@@ -1115,6 +1466,13 @@
       block.appendChild(copy);
       block.appendChild(card);
       memoryStream.appendChild(block);
+
+      if ((index + 1) % 3 === 0 && index !== memories.length - 1) {
+        const interlude = document.createElement("div");
+        interlude.className = "memory-interlude";
+        interlude.textContent = interludes[Math.floor(index / 3) % interludes.length];
+        memoryStream.appendChild(interlude);
+      }
     });
 
     function createFallback(memory) {
@@ -1124,7 +1482,9 @@
         <div>
           <h3 style="margin-bottom: 10px;">${memory.title}</h3>
           <p>${memory.text}</p>
-          <p style="margin-top: 12px; color: rgba(255, 236, 189, 0.9);">Arquivo esperado: ${memory.src}</p>
+          ${memory.type === "video"
+            ? `<p style="margin-top: 12px;"><a href="${memory.src}" target="_blank" rel="noopener noreferrer" style="color: rgba(255, 236, 189, 0.95);">Abrir o vídeo</a></p>`
+            : `<p style="margin-top: 12px; color: rgba(255, 236, 189, 0.9);">Arquivo esperado: ${memory.src}</p>`}
         </div>
       `;
       return fallback;
@@ -1151,19 +1511,21 @@
       });
     }, { threshold: 0.2 });
 
-    document.querySelectorAll(".story-block, .timeline-item, .letter-card, .music-card, .promise-card, .footer-card")
+    document.querySelectorAll(".story-block, .memory-interlude, .timeline-item, .letter-card, .music-card, .promise-card, .footer-card, .emotion-card, .future-card, .postscript-card, .final-echo")
       .forEach((element) => revealObserver.observe(element));
 
     const bgMusic = document.getElementById("bgMusic");
-    const autoplayNotice = document.getElementById("autoplayNotice");
     const musicToggle = document.getElementById("musicToggle");
-    const counterStartDate = new Date(2022, 1, 9, 0, 0, 0);
+    const counterStartDate = new Date(2022, 1, 9, 20, 0, 0);
     const counterValues = {
       years: document.querySelector('[data-unit="years"]'),
       months: document.querySelector('[data-unit="months"]'),
       days: document.querySelector('[data-unit="days"]'),
-      hours: document.querySelector('[data-unit="hours"]')
+      hours: document.querySelector('[data-unit="hours"]'),
+      seconds: document.querySelector('[data-unit="seconds"]')
     };
+    const heartbeatCount = document.getElementById("heartbeatCount");
+    const averageHeartbeatBpm = 72;
 
     function updateLoveCounter() {
       const now = new Date();
@@ -1177,40 +1539,52 @@
       }
 
       let years = now.getFullYear() - counterStartDate.getFullYear();
-      let months = now.getMonth() - counterStartDate.getMonth();
-      let days = now.getDate() - counterStartDate.getDate();
-      let hours = now.getHours() - counterStartDate.getHours();
+      const anniversaryThisYear = new Date(counterStartDate);
+      anniversaryThisYear.setFullYear(counterStartDate.getFullYear() + years);
 
-      if (hours < 0) {
-        hours += 24;
-        days -= 1;
-      }
-
-      if (days < 0) {
-        const previousMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-        days += previousMonth;
-        months -= 1;
-      }
-
-      if (months < 0) {
-        months += 12;
+      if (anniversaryThisYear > now) {
         years -= 1;
+        anniversaryThisYear.setFullYear(counterStartDate.getFullYear() + years);
       }
+
+      let months = 0;
+      const monthCursor = new Date(anniversaryThisYear);
+      while (true) {
+        const nextMonth = new Date(monthCursor);
+        nextMonth.setMonth(nextMonth.getMonth() + 1);
+        if (nextMonth <= now) {
+          monthCursor.setMonth(monthCursor.getMonth() + 1);
+          months += 1;
+        } else {
+          break;
+        }
+      }
+
+      let remainderMs = now - monthCursor;
+      const days = Math.floor(remainderMs / (1000 * 60 * 60 * 24));
+      remainderMs -= days * 1000 * 60 * 60 * 24;
+      const hours = Math.floor(remainderMs / (1000 * 60 * 60));
+      remainderMs -= hours * 1000 * 60 * 60;
+      const minutes = Math.floor(remainderMs / (1000 * 60));
+      remainderMs -= minutes * 1000 * 60;
+      const seconds = Math.floor(remainderMs / 1000);
 
       counterValues.years.textContent = String(Math.max(0, years));
       counterValues.months.textContent = String(Math.max(0, months));
       counterValues.days.textContent = String(Math.max(0, days));
       counterValues.hours.textContent = String(Math.max(0, hours));
+      counterValues.seconds.textContent = String(Math.max(0, seconds)).padStart(2, "0");
+
+      const estimatedHeartbeats = Math.floor((diffMs / 1000) * (averageHeartbeatBpm / 60));
+      heartbeatCount.textContent = estimatedHeartbeats.toLocaleString("pt-BR");
     }
 
     async function tryPlayMusic() {
       try {
         bgMusic.volume = 0.85;
         await bgMusic.play();
-        autoplayNotice.classList.remove("show");
         musicToggle.textContent = "Pausar nossa música";
       } catch (error) {
-        autoplayNotice.classList.add("show");
         musicToggle.textContent = "Tocar nossa música";
       }
     }
@@ -1220,7 +1594,6 @@
         await tryPlayMusic();
       } else {
         bgMusic.pause();
-        autoplayNotice.classList.remove("show");
         musicToggle.textContent = "Tocar nossa música";
       }
     });
@@ -1239,7 +1612,7 @@
     }
 
     updateLoveCounter();
-    setInterval(updateLoveCounter, 60000);
+    setInterval(updateLoveCounter, 1000);
     handleParallax();
     window.addEventListener("scroll", handleParallax, { passive: true });
 
